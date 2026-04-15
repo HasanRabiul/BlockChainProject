@@ -1,0 +1,107 @@
+(base) mdrabiulhasan@MacBookPro insurance-audit-blockchain % npx hardhat run scripts/deploy.js --network sepolia
+[dotenv@17.3.1] injecting env (2) from .env -- tip: ⚙️  override existing env vars with { override: true }
+[dotenv@17.3.1] injecting env (0) from .env -- tip: ⚙️  enable debug logging with { debug: true }
+[dotenv@17.3.1] injecting env (0) from .env -- tip: ⚙️  enable debug logging with { debug: true }
+Deploying contract with account: 0x3590cEd0762245690E0386965aE88895603F59f7
+Admin role address: 0x3590cEd0762245690E0386965aE88895603F59f7
+Insurer role address: 0x3590cEd0762245690E0386965aE88895603F59f7
+Assessor role address: 0x3590cEd0762245690E0386965aE88895603F59f7
+InsuranceAuditTrail deployed to: 0xeae717ecdc6dEC5bb398de6e11AA49a45BDD68f7
+(base) mdrabiulhasan@MacBookPro insurance-audit-blockchain % npx hardhat console --network sepolia
+[dotenv@17.3.1] injecting env (2) from .env -- tip: ⚙️  enable debug logging with { debug: true }
+[dotenv@17.3.1] injecting env (0) from .env -- tip: ⚙️  enable debug logging with { debug: true }
+Welcome to Node.js v22.22.1.
+Type ".help" for more information.
+> const contract = await ethers.getContractAt("InsuranceAuditTrail", "0xeae717ecdc6dEC5bb398de6e11AA49a45BDD68f7")
+undefined
+> const [deployer] = await ethers.getSigners()
+undefined
+> const tx = await contract.connect(deployer).submitClaim(
+...   "CLM-2026-1001",
+...   "sha256-image-hash-sepolia-001",
+...   "03-severe",
+...   8421
+... )
+undefined
+> await tx.wait()
+ContractTransactionReceipt {
+  provider: HardhatEthersProvider {
+    _hardhatProvider: LazyInitializationProviderAdapter {
+      _providerFactory: [AsyncFunction (anonymous)],
+      _emitter: [EventEmitter],
+      _initializingPromise: [Promise],
+      provider: [BackwardsCompatibilityProviderAdapter]
+    },
+    _networkName: 'sepolia',
+    _blockListeners: [],
+    _transactionHashListeners: Map(0) {},
+    _eventListeners: []
+  },
+  to: '0xeae717ecdc6dEC5bb398de6e11AA49a45BDD68f7',
+  from: '0x3590cEd0762245690E0386965aE88895603F59f7',
+  contractAddress: null,
+  hash: '0x3c3ece597da33c6a398bf0ce0e7b80d02cb75a31b2aaceb7fa5ebd8db68e9372',
+  index: 59,
+  blockHash: '0xe993a9f10c641657d6629c396a5cdffe320adfe69b93be5f9aec4b29758ee1d7',
+  blockNumber: 10523037,
+  logsBloom: '0x00000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000001000000000000010000000002000100000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000008000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008400000000000000000000000000000000000000000000012000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000',
+  gasUsed: 237620n,
+  blobGasUsed: undefined,
+  cumulativeGasUsed: 7893981n,
+  gasPrice: 115011267n,
+  blobGasPrice: undefined,
+  type: 2,
+  status: 1,
+  root: undefined
+}
+> await contract.getClaim("CLM-2026-1001")
+Result(10) [
+  true,
+  'CLM-2026-1001',
+  'sha256-image-hash-sepolia-001',
+  '03-severe',
+  8421n,
+  0n,
+  1774495716n,
+  1774495716n,
+  '0x3590cEd0762245690E0386965aE88895603F59f7',
+  '0x3590cEd0762245690E0386965aE88895603F59f7'
+]
+> await contract.verifyImageHash("CLM-2026-1001", "sha256-image-hash-sepolia-001")
+true
+> const tx2 = await contract.connect(deployer).updateClaimStatus("CLM-2026-1001", 2)
+undefined
+> await tx2.wait()
+ContractTransactionReceipt {
+  provider: HardhatEthersProvider {
+    _hardhatProvider: LazyInitializationProviderAdapter {
+      _providerFactory: [AsyncFunction (anonymous)],
+      _emitter: [EventEmitter],
+      _initializingPromise: [Promise],
+      provider: [BackwardsCompatibilityProviderAdapter]
+    },
+    _networkName: 'sepolia',
+    _blockListeners: [],
+    _transactionHashListeners: Map(0) {},
+    _eventListeners: [],
+    _isHardhatNetworkCached: false,
+    _transactionHashPollingTimeout: undefined
+  },
+  to: '0xeae717ecdc6dEC5bb398de6e11AA49a45BDD68f7',
+  from: '0x3590cEd0762245690E0386965aE88895603F59f7',
+  contractAddress: null,
+  hash: '0x49b8274fa83f95ffe075b92ac86179086c39c9cc5c50abe6d8619a52b7716d87',
+  index: 68,
+  blockHash: '0x5e6b8df15fddb0045a1ab3df224076218906632ce93a432232572e74ad90fa93',
+  blockNumber: 10523043,
+  logsBloom: '0x00000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000040000000000000000000000002000100000000000000000000000000000000000000000000000000000000000000002000000000000000020000000000008000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008400000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000008000000000000000000000000000000000000',
+  gasUsed: 46644n,
+  blobGasUsed: undefined,
+  cumulativeGasUsed: 11531497n,
+  gasPrice: 1360760n,
+  blobGasPrice: undefined,
+  type: 2,
+  status: 1,
+  root: undefined
+}
+> await contract.getClaim("CLM-2026-1001")
